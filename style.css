@@ -1,3 +1,4 @@
+
 * {
     margin: 0;
     padding: 0;
@@ -188,7 +189,6 @@ body {
         cursor: grab;
         touch-action: none;
         user-select: none;
-        left: random(property-scoped, 50px, 300px);
     }
 
     .item:active {

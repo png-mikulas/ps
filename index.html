@@ -42,7 +42,7 @@
     </section>
 
     <section class="panel" id="sken">
-      <video autoplay muted loop>
+      <video playsinline autoplay muted loop>
         <source src="sken.mp4" type="video/mp4">
         Your browser does not support the video tag.
       </video>
@@ -125,22 +125,22 @@
 
     <section class="panel" id="portfolio">
       
-      <video controls muted loop>
+      <video playsinline controls muted loop>
         <source src="kazeta.mp4" type="video/mp4">
         Your browser does not support the video tag.
       </video>
 
-      <video controls muted loop>
+      <video playsinline controls muted loop>
         <source src="baner.mp4" type="video/mp4">
         Your browser does not support the video tag.
       </video>
       
-      <video controls muted loop>
+      <video playsinline controls muted loop>
         <source src="septej.mp4" type="video/mp4">
         Your browser does not support the video tag.
       </video>
 
-      <video controls muted loop>
+      <video playsinline controls muted loop>
         <source src="pivo.mp4" type="video/mp4">
         Your browser does not support the video tag.
       </video>
@@ -163,42 +163,42 @@
 
 /* HORIZONTÁLNÍ SCROLL */
     
-const container = document.getElementById("container");  /* vytvoření a přiřazení containeru, který následně posouváme*/
+const container = document.getElementById("container");  /* vytvoření a přiřazení containeru, který následně posouváme */
 
-    window.addEventListener("wheel", (event) => {   /* sleduje kolečko myši*/
+    window.addEventListener("wheel", (event) => {   /* sleduje kolečko myši */
 
-      if (window.innerWidth <= 768) return; /* responzibilita*/
+      if (window.innerWidth <= 768) return; /* responzibilita */
 
-      event.preventDefault(); /* zruší scroll prohlížeče*/
+      event.preventDefault(); /* zruší scroll prohlížeče */
 
-      container.scrollLeft += event.deltaY; 
+      container.scrollLeft += event.deltaY; /* přičítá k scrollLeft deltaY */
 
-    }, { passive: false });
+    }, { passive: false }); /* opatření aby fungovalo zrušení scrollu prohlížeče */
 
-/* HYPERTEXTOVÝ LINK*/
+/* HYPERTEXTOVÝ LINK */
 
-    document.querySelectorAll('a[href^="#"]').forEach(link => {
-      link.addEventListener("click", event => {
-        const target = document.querySelector(link.getAttribute("href"));
+    document.querySelectorAll('a[href^="#"]').forEach(link => { /* najde všechny hypertextový odkaz */
+      link.addEventListener("click", event => { /* posluchač kliknutí */
+        const target = document.querySelector(link.getAttribute("href")); /* zjistí na jaký id odkaz míří */
 
-        if (!target) return;
+        if (!target) return; /* pokud id neexistuje zkončí program */
 
-        event.preventDefault();
+        event.preventDefault(); /* zruší výchozí chování odkazu */
 
-        if (window.innerWidth > 768) {
-          container.scrollTo({
-            left: target.offsetLeft,
+        if (window.innerWidth > 768) { /* pro pc */
+          container.scrollTo({ /* scrollování v constantě */
+            left: target.offsetLeft, 
             behavior: "smooth"
           });
-        } else {
-          target.scrollIntoView({
+        } else { /* pro mobil */
+          target.scrollIntoView({ /* posune aby byla constanta viditelná */
             behavior: "smooth"
           });
         }
       });
     });
 
-/*dragable fotecky*/
+/* DRAGGABLE FOTEČKY */
 
 const photos = document.querySelectorAll("#elemContainer .item");
 
@@ -239,7 +239,6 @@ photos.forEach(photo => {
     });
 
   </script>
-  <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.4.0/model-viewer.min.js"></script>
 
 </body>
 </html>
