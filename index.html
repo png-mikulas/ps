@@ -8,7 +8,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bitcount+Ink:wght@100..900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bitcount+Ink:wght,SZP1,SZP2@100..900,100,45&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="style.css">
 </head>
@@ -69,24 +69,24 @@
         <div class="card">
 
             <div class="frontofcard">
-                <h1 class="jmeno">YOUR COMPANY LOGO</h1>
+                <h1 class="jmeno"><span>YOUR COMPANY LOGO</span></h1>
 
                 <div style="height: 5%; width: 100%; margin: 1% 5%;"></div>
 
-                <h1 class="jmeno">NAME: Mikulas Januska</h1>
-                <h1 class="jmeno">BORN: 2003</h1>
-                <h1 class="jmeno">CITY: Brno</h1>
+                <h1 class="jmeno"><span>NAME: Mikulas Januska</span></h1>
+                <h1 class="jmeno"><span>BORN: 2003</span></h1>
+                <h1 class="jmeno"><span>CITY: Brno</span></h1>
 
                 <img src="foto.jpg" alt="">
             </div>
 
             <div class="backofcard">
                 <h1 class="jmeno">
-                    This card open all doors.
+                    <span>This card open all doors.</span>
                 </h1>
 
                 <h1 class="jmeno" style="position: absolute; bottom: 2vh;">
-                    |||||||||||||||||||||||||||||||
+                    <span>|||||||||||||||||||||||||||||||</span>
                 </h1>
             </div>
 
@@ -94,8 +94,8 @@
     </a>
 
     <div class="popisek">
-        <h3 class="popisek_pc">*Najeď myší pro otočení karty, klikni pro životopis</h3>
-        <h3 class="popisek_mobil">*Najeď myší pro otočení karty, klikni pro životopis</h3>
+        <h3 class="popisek_pc">*Najeď myší pro otočení karty, klikni pro životopis.</h3>
+        <h3 class="popisek_mobil">*Klikni pro zobrazení životopisu.</h3>
     </div>
 
     </section>  
@@ -204,28 +204,28 @@ const photos = document.querySelectorAll("#elemContainer .item");
 
 photos.forEach(photo => {
 
-    photo.addEventListener("pointerdown", function(e) {
+    photo.addEventListener("pointerdown", function(e) { /* porozuje jestli stisknu tlačítko myši */
 
-        e.preventDefault();
+        e.preventDefault(); /* zabránění výchozí funkce prohlížeče */
 
-        photo.setPointerCapture(e.pointerId);
+        photo.setPointerCapture(e.pointerId); /* určitý element teď pozoruje myš dokud ho nepustím */
 
-        const startX = e.clientX;
+        const startX = e.clientX; /* pozice kurzoru přímo v elementu */
         const startY = e.clientY;
 
-        const originalLeft = photo.offsetLeft;
+        const originalLeft = photo.offsetLeft; /* původní poloha obrázku */
         const originalTop = photo.offsetTop;
 
-        function move(e) {
-            const dx = e.clientX - startX;
+        function move(e) { 
+            const dx = e.clientX - startX; /* posun */
             const dy = e.clientY - startY;
 
-            photo.style.left = originalLeft + dx + "px";
+            photo.style.left = originalLeft + dx + "px"; /* změna pozice obrázku */
             photo.style.top = originalTop + dy + "px";
         }
 
         function stop() {
-            photo.removeEventListener("pointermove", move);
+            photo.removeEventListener("pointermove", move); /* ukončení posouvání */
             photo.removeEventListener("pointerup", stop);
             photo.removeEventListener("pointercancel", stop);
         }

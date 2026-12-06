@@ -8,9 +8,8 @@
 body {
     width: 100%;
     min-height: 100%;
-    font-family: Arial, sans-serif;
-    background-color: rgb(204, 204, 204);
-
+    font-family: Futura, Arial, sans-serif;
+    background-color: rgb(197, 197, 197);
 }
 
 /* DESKTOPOVÉ NASTAVENÍ SCROLLU*/
@@ -75,7 +74,7 @@ body {
         height: 100%;
         padding: 0;
         margin: 0;
-        border: solid 5px rgb(204, 204, 204);
+        clip-path: inset(1px 1px);
     }
 
 #info {
@@ -90,9 +89,6 @@ body {
         text-align: justify;
         margin-bottom: 5vh;
     }
-
-
-
 
 #karta {
     min-width: 20vw;
@@ -160,15 +156,18 @@ body {
 
     .jmeno {
         margin: 1vw;
-        color: #b4e0ff;
-        font-size: 2vw;
-        font-family: "Bitcount Ink";
         margin-left: 5%;
         padding: 1%;
-        background-color: black;
+        background: black;
+        font-family: Futura, Arial, sans-serif;
+        font-size: 2vw;
+
+        color: white !important;
+        -webkit-text-fill-color: white !important;
+        filter: none !important;
     }
 
-    .popisek {
+    .popisek_pc {
         margin: 1vw;
         font-size: 2vh;
         width: 100%;
@@ -176,8 +175,12 @@ body {
         text-align: center;
     }
 
-/*kocka*/
-#elemContainer {
+    .popisek_mobil {
+        display: none;
+    }
+
+
+#elemContainer {                    /*kocka*/
     min-width: 70vw;
     position: relative;
     overflow: visible;
@@ -201,18 +204,18 @@ body {
         width: 10vw;
     }
 
-    .item:nth-of-type(1)  { left: 5%;  top: 15%; }      /*:nth-of-type - pseudoclass, která je daná pořadím divu*/
-    .item:nth-of-type(2)  { left: 35%; top: 10%; }
-    .item:nth-of-type(3)  { left: 70%; top: 25%; }
+    .item:nth-of-type(1)  { left: 5%;  top: 30%; }      /*:nth-of-type - pseudoclass, která je daná pořadím divu*/
+    .item:nth-of-type(2)  { left: 35%; top: 35%; }
+    .item:nth-of-type(3)  { left: 70%; top: 23%; }
     .item:nth-of-type(4)  { left: 15%; top: 60%; }
     .item:nth-of-type(5)  { left: 50%; top: 40%; }
     .item:nth-of-type(6)  { left: 85%; top: 65%; }
     .item:nth-of-type(7)  { left: 25%; top: 30%; }
     .item:nth-of-type(8)  { left: 60%; top: 75%; }
     .item:nth-of-type(9)  { left: 40%; top: 65%; }
-    .item:nth-of-type(10) { left: 80%; top: 10%; }
+    .item:nth-of-type(10) { left: 80%; top: 28%; }
     .item:nth-of-type(11) { left: 10%; top: 40%; }
-    .item:nth-of-type(12) { left: 55%; top: 15%; }
+    .item:nth-of-type(12) { left: 55%; top: 25%; }
     .item:nth-of-type(13) { left: 30%; top: 80%; }
     .item:nth-of-type(14) { left: 75%; top: 45%; }
     .item:nth-of-type(15) { left: 45%; top: 25%; }
@@ -260,14 +263,40 @@ body {
 /* TEXTY */
 h1 {
     font-family: Bitcount Ink;
-    color: black;
+    color: #000000 !important;
+    -webkit-text-fill-color: #000000 !important;
+    filter: brightness(0);
     font-size: 5vw;
     font-weight: 400;
+    font-variation-settings:
+        "slnt" 0,
+        "CRSV" 0.5,
+        "ELSH" 0,
+        "ELXP" 0,
+        "SZP1" 0,
+        "SZP2" 0,
+        "XPN1" 0,
+        "XPN2" 0,
+        "YPN1" 0,
+        "YPN2" 0;
 }
 
 h2 {
     font-family: Bitcount Ink;
-    color: black;
+    color: #000000 !important;
+    -webkit-text-fill-color: #000000 !important;
+    filter: brightness(0);
+    font-variation-settings:
+        "slnt" 0,
+        "CRSV" 0.5,
+        "ELSH" 0,
+        "ELXP" 0,
+        "SZP1" 0,
+        "SZP2" 0,
+        "XPN1" 0,
+        "XPN2" 0,
+        "YPN1" 0,
+        "YPN2" 0;
     font-size: 3vw;
     font-weight: 400;
 }
@@ -290,17 +319,8 @@ p {
     margin: auto;
 }
 
-
-    
-
-    
-/* =========================
-   MOBILE RESPONSIVITY
-   ========================= */
-
 @media (max-width: 768px) {
 
-    /* GENERAL */
     body {
         overflow-x: hidden;
         overflow-y: auto;
@@ -352,7 +372,6 @@ p {
         line-height: 1.5;
     }
 
-    /* MENU */
     #menu {
         height: auto;
         min-height: 15vh;
@@ -365,23 +384,22 @@ p {
         padding: 5vw;
     }
 
-    #menu a {
-        display: inline-block;
-        font-size: 5vw;
-    }
+        #menu a {
+            display: inline-block;
+            font-size: 5vw;
+        }
 
-    /* HEADER */
+    
     #hlava {
         min-height: 60vh;
         text-align: center;
         justify-content: center;
     }
 
-    #hlava h1 {
-        font-size: 16vw;
-    }
-
-    /* VIDEO - SKEN */
+        #hlava h1 {
+            font-size: 16vw;
+        }
+    
     #sken {
         width: 100%;
         min-width: 0;
@@ -390,15 +408,15 @@ p {
         padding: 5vw;
     }
 
-    #sken video {
-        width: 100%;
-        height: auto;
-        max-height: 70vh;
-        object-fit: contain;
-        border: 5px solid rgb(204, 204, 204);
-    }
+        #sken video {
+            width: 100%;
+            height: auto;
+            max-height: 70vh;
+            object-fit: contain;
+            clip-path: inset(1px 1px);
+        }
 
-    /* ABOUT */
+    
     #info {
         width: 100%;
         margin: 0;
@@ -406,17 +424,17 @@ p {
         text-align: center;
     }
 
-    #info p {
-        width: 100%;
-        text-align: justify;
-        margin: 5vh 0;
-    }
+        #info p {
+            width: 100%;
+            text-align: justify;
+            margin: 5vh 0;
+        }
 
-    #info iframe {
-        max-width: 100%;
-    }
+        #info iframe {
+            max-width: 100%;
+        }
 
-    /* BUSINESS CARD */
+    
     #karta {
         width: 100%;
         min-width: 0;
@@ -430,59 +448,66 @@ p {
         align-items: center;
     }
 
-    .card-link {
-        width: 90vw;
-        height: 55vw;
-        max-height: 350px;
-        margin-top: 0;
-        flex-shrink: 0;
-    }
+        .card-link {
+            width: 90vw;
+            height: 55vw;
+            max-height: 350px;
+            margin-top: 0;
+            flex-shrink: 0;
+        }
 
-    .card {
-        width: 100%;
-        height: 100%;
-        border-radius: 20px;
-    }
+        .card {
+            width: 100%;
+            height: 100%;
+            border-radius: 20px;
+        }
 
-    .frontofcard,
-    .backofcard {
-        border-radius: 20px;
-    }
+        .frontofcard,
+        .backofcard {
+            border-radius: 20px;
+        }
 
-    .frontofcard img {
-        width: 25%;
-        top: 0;
-        right: 0;
-        margin: 2%;
-    }
+        .frontofcard img {
+            width: 25%;
+            top: 0;
+            right: 0;
+            margin: 2%;
+        }
 
-    .jmeno {
-        font-size: 4vw;
-        margin: 2%;
-        margin-left: 5%;
-        padding: 2%;
-    }
+        .jmeno {
+            font-size: 4vw;
+            margin: 2%;
+            margin-left: 5%;
+            padding: 2%;
+        }
 
-    /* FLIP ON TOUCH / FOCUS */
-    .card-link:hover .card,
-    .card-link:focus .card,
-    .card-link:focus-within .card {
-        transform: rotateY(180deg);
-    }
+        
+        .card-link:hover .card,
+        .card-link:focus .card,
+        .card-link:focus-within .card {
+            transform: rotateY(180deg);
+        }
 
-    .popisek {
-        width: 100%;
-        height: auto;
-        margin: 5vw 0;
-        font-size: 4vw;
-        text-align: center;
-    }
+        .popisek {
+            width: 100%;
+            height: auto;
+            margin: 5vw 0;
+            font-size: 4vw;
+            text-align: center;
+        }
 
-    .popisek h3 {
-        font-size: 4vw;
-    }
+            .popisek h3 {
+                font-size: 4vw;
+            }
 
-    /* CAT PUZZLE */
+            .popisek_pc {
+                display: none;
+            }
+
+            .popisek_mobil {
+                display: block;
+            }
+
     #elemContainer {
         width: 100%;
         min-width: 0;
@@ -494,14 +519,14 @@ p {
         padding: 0;
     }
 
-    #elemContainer h2 {
-        position: absolute;
-        top: 2vh !important;
-        left: 5%;
-        width: 90%;
-        text-align: center;
-        z-index: 5;
-    }
+        #elemContainer h2 {
+            position: absolute;
+            top: 2vh !important;
+            left: 5%;
+            width: 90%;
+            text-align: center;
+            z-index: 5;
+        }
 
     .item {
         position: absolute;
@@ -510,14 +535,13 @@ p {
         user-select: none;
     }
 
-    .item img {
-        width: 20vw;
-        max-width: 100px;
-        pointer-events: none;
-        -webkit-user-drag: none;
-    }
+        .item img {
+            width: 20vw;
+            max-width: 100px;
+            pointer-events: none;
+            -webkit-user-drag: none;
+        }
 
-    /* PORTFOLIO INTRO */
     #pata {
         min-height: 60vh;
         background-image: url("pata.JPG");
@@ -528,20 +552,19 @@ p {
         justify-content: flex-end;
     }
 
-    #pata h1 {
-        font-size: 12vw;
-        color: rgb(204, 204, 204);
-        text-align: center;
-        margin-top: auto;
-    }
+        #pata h1 {
+            font-size: 12vw;
+            color: rgb(204, 204, 204);
+            text-align: center;
+            margin-top: auto;
+        }
 
-    #pata h3 {
-        width: 100%;
-        margin-top: auto;
-        text-align: left;
-    }
+        #pata h3 {
+            width: 100%;
+            margin-top: auto;
+            text-align: left;
+        }
 
-    /* PORTFOLIO CONTENT */
     #portfolio {
         width: 100%;
         min-width: 0;
