@@ -9,6 +9,7 @@ body {
     width: 100%;
     min-height: 100%;
     font-family: Futura, Arial, sans-serif;
+    src: url(Futura.ttc);
     background-color: rgb(197, 197, 197);
 }
 
@@ -160,6 +161,7 @@ body {
         padding: 1%;
         background: black;
         font-family: Futura, Arial, sans-serif;
+        src: url(Futura.ttc);
         font-size: 2vw;
 
         color: white !important;
@@ -303,6 +305,7 @@ h2 {
 
 h3 {
     font-family: Futura;
+    src: url(Futura.ttc);
     color: black;
     font-size: 1.5vw;
     font-weight: 400;
@@ -310,6 +313,7 @@ h3 {
 
 a {
     font-family: Futura;
+    src: url(Futura.ttc);
     color: black;
     font-size: 1.5vw;
     font-weight: 400;
